@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday in Advance, Maahi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #FFF5F5, #FFD1DC);
+            color: #5a4a4a;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 209, 220, 0.3) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 40px 20px;
+        }
+
+        /* Section A: The Greeting */
+        .greeting {
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            animation: fadeInBlur 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInBlur {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            color: #7a5a5a;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .heart {
+            color: #ff6b93;
+            display: inline-block;
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .subtext {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            line-height: 1.6;
+            color: #8a7a7a;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section B: The Cinematic Countdown */
+        .countdown-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .countdown-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #7a5a5a;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .countdown-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 40px;
+            z-index: -1;
+        }
+
+        /* Enhanced countdown box design */
+        .countdown-box::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, rgba(255,255,255,0.8), rgba(255,209,220,0.3));
+            border-radius: 42px;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .countdown-box:hover::after {
+            opacity: 0.5;
+        }
+
+        /* Staggered entrance animations - fixed to not override floating */
+        .days-box { 
+            opacity: 0;
+            transform: translateY(30px);
+            animation: boxEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards,
+                       floatDays 8s ease-in-out infinite 2s; 
+        }
+        
+        .hours-box { 
+            opacity: 0;
+            transform: translateY(30px);
+            animation: boxEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards,
+                       floatHours 7s ease-in-out infinite 2.5s; 
+        }
+        
+        .minutes-box { 
+            opacity: 0;
+            transform: translateY(30px);
+            animation: boxEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards,
+                       floatMinutes 9s ease-in-out infinite 3s; 
+        }
+        
+        .seconds-box { 
+            opacity: 0;
+            transform: translateY(30px);
+            animation: boxEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards,
+                       floatSeconds 6s ease-in-out infinite 3.5s; 
+        }
+
+        @keyframes boxEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Separate floating animations to avoid override */
+        @keyframes floatDays {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes floatHours {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        
+        @keyframes floatMinutes {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes floatSeconds {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .countdown-box:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1), 0 0 30px rgba(255, 107, 147, 0.2);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .countdown-value {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 6vw, 5rem);
+            font-weight: 700;
+            color: #7a5a5a;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.08);
+            position: relative;
+            display: inline-block;
+            padding: 0 10px;
+        }
+
+        .countdown-label {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #8a7a7a;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Excitement Button Section */
+        .excitement-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2s forwards;
+            margin: 20px 0;
+        }
+
+        .excitement-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .excitement-btn {
+            position: relative;
+            padding: 22px 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #7a5a5a;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08),
+                        0 0 20px rgba(255, 107, 147, 0.15),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            outline: none;
+            z-index: 5;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 260px;
+        }
+
+        .excitement-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                        rgba(255, 255, 255, 0.3) 0%, 
+                        rgba(255, 209, 220, 0.2) 50%,
+                        rgba(255, 255, 255, 0.3) 100%);
+            border-radius: 50px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .excitement-btn::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                        #ff6b93 0%, 
+                        #ff9eb5 25%, 
+                        #ffd1dc 50%, 
+                        #ff9eb5 75%, 
+                        #ff6b93 100%);
+            border-radius: 52px;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background-size: 200% 200%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-sparkles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .btn-sparkles::before,
+        .btn-sparkles::after {
+            content: '✨';
+            position: absolute;
+            font-size: 18px;
+            opacity: 0;
+        }
+
+        .btn-sparkles::before {
+            top: 10px;
+            left: 20px;
+        }
+
+        .btn-sparkles::after {
+            bottom: 10px;
+            right: 20px;
+        }
+
+        /* Hover effects */
+        .excitement-btn:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15),
+                        0 0 30px rgba(255, 107, 147, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border-color: rgba(255, 255, 255, 0.7);
+            color: #ff6b93;
+        }
+
+        .excitement-btn:hover::before {
+            opacity: 1;
+        }
+
+        .excitement-btn:hover::after {
+            opacity: 0.8;
+        }
+
+        .excitement-btn:hover .btn-sparkles::before,
+        .excitement-btn:hover .btn-sparkles::after {
+            animation: sparkleTwinkle 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkleTwinkle {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Click/press animation */
+        .excitement-btn:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1),
+                        0 0 15px rgba(255, 107, 147, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .excitement-hint {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #8a7a7a;
+            text-align: center;
+            opacity: 0.7;
+            animation: pulseHint 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Section C: The Soundtrack */
+        .soundtrack-section {
+            width: 100%;
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeIn 2s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
+            margin-top: 20px;
+        }
+
+        .music-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .music-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #7a5a5a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .music-icon {
+            color: #ff6b93;
+        }
+
+        .spotify-embed {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Confetti container - SIMPLIFIED */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: visible;
+        }
+
+        .confetti {
+            position: absolute;
+            opacity: 1;
+        }
+
+        /* Add responsive styles for the button */
+        @media (max-width: 600px) {
+            .excitement-btn {
+                padding: 18px 40px;
+                font-size: 1.2rem;
+                min-width: 220px;
+            }
+            
+            .excitement-hint {
+                font-size: 0.8rem;
+                padding: 0 20px;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .countdown-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+                max-width: 600px;
+            }
+            
+            .countdown-box {
+                min-height: 200px;
+            }
+            
+            .container {
+                gap: 50px;
+            }
+            
+            .greeting {
+                padding: 30px 20px;
+            }
+            
+            .countdown-label {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+                padding: 6px 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .countdown-container {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                gap: 20px;
+            }
+            
+            .countdown-box {
+                min-height: 160px;
+                padding: 30px 20px;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 20px 10px;
+                gap: 40px;
+            }
+            
+            .music-container {
+                padding: 20px 15px;
+            }
+            
+            .countdown-value {
+                font-size: clamp(2.8rem, 8vw, 3.5rem);
+            }
+            
+            .countdown-label {
+                font-size: 1rem;
+                letter-spacing: 1.5px;
+                padding: 5px 12px;
+            }
+        }
+
+        /* Decorative elements - increased hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 107, 147, 0.25);
+            font-size: 20px;
+            animation: floatAround 20s linear infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle effect for countdown boxes */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative floating hearts -->
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container">
+        <!-- Section A: The Greeting -->
+        <section class="greeting">
+            <h1 class="main-title">Happy Birthday in Advance Maahi <span class="heart">❤</span></h1>
+            <p class="subtext">Gifting this to you 18 days before you turn 18...</p>
+        </section>
+        
+        <!-- Section B: The Cinematic Countdown -->
+        <section class="countdown-section">
+            <h2 class="countdown-title">Can't wait for this timer to go 00:00! I'm too excited, aren't you? :)</h2>
+            <div class="countdown-container">
+                <div class="countdown-box days-box">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-box hours-box">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-box minutes-box">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-box seconds-box">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Excitement Button Section -->
+        <section class="excitement-section">
+            <div class="excitement-container">
+                <button class="excitement-btn" id="excitement-btn">
+                    <span class="btn-text">I'm excited too! 🎉</span>
+                    <span class="btn-sparkles"></span>
+                </button>
+                <p class="excitement-hint">Click to celebrate the excitement!</p>
+            </div>
+        </section>
+        
+        <!-- Section C: The Soundtrack -->
+        <section class="soundtrack-section">
+            <div class="music-container">
+                <h6 class="music-title">
+                    <i class="fas fa-music music-icon"></i> 
+                    Until then, listen to these 18 songs that reminds me of you!
+                    <i class="fas fa-music music-icon"></i>
+                </h6>
+                <div class="spotify-embed">
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/50fcxBk3LGjcc5JNeWtP5x?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <!-- <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/50fcxBk3LGjcc5JNeWtP5x?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe> -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Set Maahi's birthday date for January 25th, 2026 at 00:00
+        const birthday = new Date(2026, 0, 25, 0, 0, 0); // January 25th, 2026
+        
+        // Countdown timer function
+        function updateCountdown() {
+            const now = new Date();
+            const diff = birthday.getTime() - now.getTime();
+            
+            if (diff > 0) {
+                // Calculate days, hours, minutes, seconds
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                // Update display
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                // Add subtle animation on seconds change
+                if (seconds % 2 === 0) {
+                    document.getElementById('seconds').style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        document.getElementById('seconds').style.transform = 'scale(1)';
+                    }, 200);
+                }
+            } else {
+                // Countdown is over
+                clearInterval(countdownInterval);
+                document.querySelector('.countdown-title').textContent = "🎉 Happy Birthday, Maahi! 🎉";
+                document.querySelector('.countdown-title').style.color = '#ff6b93';
+                document.querySelector('.countdown-title').style.fontWeight = '400';
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+                
+                // Change greeting
+                document.querySelector('.subtext').textContent = "Wishing you the most beautiful birthday filled with love and joy!";
+            }
+        }
+        
+        // Initial call and set interval
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        
+        // Create floating hearts - INCREASED COUNT
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 35;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerHTML = '❤';
+                
+                // Random properties with more variety
+                const size = Math.random() * 25 + 8;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 25;
+                const duration = Math.random() * 15 + 20;
+                const colorOpacity = Math.random() * 0.3 + 0.2;
+                const heartType = Math.random() > 0.7 ? '💖' : (Math.random() > 0.5 ? '💗' : '❤');
+                
+                heart.innerHTML = heartType;
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.color = `rgba(255, 107, 147, ${colorOpacity})`;
+                
+                // Random rotation direction
+                if (Math.random() > 0.5) {
+                    heart.style.animationName = 'floatAroundReverse';
+                }
+                
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Add reverse animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatAroundReverse {
+                    0% {
+                        transform: translateY(110vh) rotate(0deg) scale(0.8);
+                        opacity: 0;
+                    }
+                    10% {
+                        opacity: 0.6;
+                    }
+                    90% {
+                        opacity: 0.6;
+                    }
+                    100% {
+                        transform: translateY(-100px) rotate(-360deg) scale(1.2);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Initialize floating hearts
+        createHearts();
+        
+        // Confetti function - FIXED VERSION
+        function createConfetti() {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti-container';
+            document.body.appendChild(confettiContainer);
+            
+            const colors = [
+                '#ff6b93', '#ff9eb5', '#ffd1dc', 
+                '#ffcc00', '#a4ff8f', '#8fd3ff', 
+                '#d8b4fe', '#ffffff'
+            ];
+            
+            const confettiCount = 150;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const size = Math.random() * 12 + 8;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const startX = Math.random() * 100; // Start position across the screen
+                const rotation = Math.random() * 720; // More rotation
+                const shape = Math.random() > 0.5 ? 'circle' : 'rectangle';
+                const emoji = Math.random() > 0.7;
+                const emojis = ['🎉', '🎊', '✨', '❤️', '💖', '💗', '🥳', '🎁', '🎈', '🌟'];
+                
+                if (emoji) {
+                    confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    confetti.style.fontSize = `${size}px`;
+                    confetti.style.width = 'auto';
+                    confetti.style.height = 'auto';
+                    confetti.style.background = 'transparent';
+                    confetti.style.lineHeight = '1';
+                    confetti.style.textAlign = 'center';
+                } else {
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = shape === 'circle' ? `${size}px` : `${size/2}px`;
+                    confetti.style.borderRadius = shape === 'circle' ? '50%' : '2px';
+                    confetti.style.backgroundColor = color;
+                }
+                
+                // Set initial position at the top
+                confetti.style.left = `${startX}%`;
+                confetti.style.top = `-30px`;
+                confetti.style.position = 'absolute';
+                confetti.style.opacity = '1';
+                
+                // Animation properties
+                const animationDuration = Math.random() * 3 + 2;
+                const horizontalMovement = (Math.random() - 0.5) * 200;
+                const fallDistance = 100 + Math.random() * 20; // Fall slightly past the viewport
+                
+                // Create unique animation
+                const animationName = `confettiFall${i}`;
+                
+                // Create and add keyframes
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes ${animationName} {
+                        0% {
+                            transform: translateY(0) translateX(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(${fallDistance}vh) translateX(${horizontalMovement}px) rotate(${rotation}deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // Apply the animation
+                confetti.style.animation = `${animationName} ${animationDuration}s ease-out forwards`;
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Clean up after animation
+                setTimeout(() => {
+                    if (confetti.parentNode === confettiContainer) {
+                        confettiContainer.removeChild(confetti);
+                    }
+                    // Remove the style element
+                    if (style.parentNode) {
+                        style.parentNode.removeChild(style);
+                    }
+                }, animationDuration * 1000);
+            }
+            
+            // Remove container after all confetti is gone
+            setTimeout(() => {
+                if (confettiContainer.parentNode) {
+                    document.body.removeChild(confettiContainer);
+                }
+            }, 5000);
+        }
+        
+        // Add button click event listener
+        document.addEventListener('DOMContentLoaded', function() {
+            const excitementBtn = document.getElementById('excitement-btn');
+            
+            if (excitementBtn) {
+                excitementBtn.addEventListener('click', function(event) {
+                    // Button click animation
+                    this.classList.add('clicked');
+                    
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = event.clientX - rect.left - size / 2;
+                    const y = event.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.6);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                        pointer-events: none;
+                        z-index: 1;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    // Remove ripple after animation
+                    setTimeout(() => {
+                        if (ripple.parentNode) {
+                            ripple.remove();
+                        }
+                    }, 600);
+                    
+                    // Launch confetti
+                    createConfetti();
+                    
+                    // Reset button animation
+                    setTimeout(() => {
+                        this.classList.remove('clicked');
+                    }, 300);
+                });
+            }
+        });
+        
+        // Add ripple animation keyframes
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+        
+        // Add interactive hover effects for countdown boxes with sparkles
+        document.querySelectorAll('.countdown-box').forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+                createSparkles(this);
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+        
+        // Sparkle effect function
+        function createSparkles(element) {
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                const size = Math.random() * 4 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 0.5 + 0.3;
+                const delay = Math.random() * 0.3;
+                
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${posX}%`;
+                sparkle.style.top = `${posY}%`;
+                sparkle.style.animation = `sparkleFade ${duration}s ease-out ${delay}s forwards`;
+                
+                element.appendChild(sparkle);
+                
+                // Remove sparkle after animation
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.parentNode.removeChild(sparkle);
+                    }
+                }, (duration + delay) * 1000);
+            }
+            
+            // Add sparkle animation
+            if (!document.getElementById('sparkle-animation')) {
+                const style = document.createElement('style');
+                style.id = 'sparkle-animation';
+                style.textContent = `
+                    @keyframes sparkleFade {
+                        0% {
+                            opacity: 0;
+                            transform: scale(0);
+                        }
+                        50% {
+                            opacity: 1;
+                            transform: scale(1);
+                        }
+                        100% {
+                            opacity: 0;
+                            transform: scale(0);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Display the target birthday date
+        console.log(`Counting down to: ${birthday.toDateString()}`);
+    </script>
+</body>
+</html>
